@@ -43,33 +43,42 @@ async function openNotebook(uri) {
     }
 }
 
+async function openFile(file) {
+    const filePath = path.isAbsolute(file)
+        ? file
+        : path.join(vscode.workspace.workspaceFolders[0].uri.fsPath || "", file);
+
+    const uri = vscode.Uri.file(filePath);
+
+    if (filePath.endsWith('.ipynb')) {
+        // Open Jupyter notebook
+        console.log("Opening Jupyter notebook: " + filePath);
+        try {
+            await openNotebook(uri);
+        } catch (error) {
+            console.error("Error opening Jupyter notebook:", error);
+        }
+    } else {
+        // Open as normal text document
+        const doc = await vscode.workspace.openTextDocument(uri);
+        console.log("Opening file: " + doc.uri.fsPath);
+        try {
+            await vscode.window.showTextDocument(doc, { preview: false });
+        } catch (error) {
+            console.error("Error opening file:", error);
+        }
+    }
+}
+
 async function openFiles(files) {
     // Open each file
     for (const file of files) {
-        const filePath = path.isAbsolute(file)
-            ? file
-            : path.join(vscode.workspace.workspaceFolders[0].uri.fsPath || "", file);
+        await openFile(file);
+    }
 
-        const uri = vscode.Uri.file(filePath);
-
-        if (filePath.endsWith('.ipynb')) {
-            // Open Jupyter notebook
-            console.log("Opening Jupyter notebook: " + filePath);
-            try {
-                await openNotebook(uri);
-            } catch (error) {
-                console.error("Error opening Jupyter notebook:", error);
-            }
-        } else {
-            // Open as normal text document
-            const doc = await vscode.workspace.openTextDocument(uri);
-            console.log("Opening file: " + doc.uri.fsPath);
-            try {
-                await vscode.window.showTextDocument(doc, { preview: false });
-            } catch (error) {
-                console.error("Error opening file:", error);
-            }
-        }
+    // Set openOnce.focusFirst to true to end on the first file instead of the last
+    if (files.length > 1 && vscode.workspace.getConfiguration().get("openOnce.focusFirst", false)) {
+        await openFile(files[0]);
     }
 
     // update lastFiles after successful open

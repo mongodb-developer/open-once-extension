@@ -3,9 +3,13 @@
   "displayName": "Open Once Extension",
   "description": "Opens specified files from settings.json, hides the sidebar, and reacts to changes",
   "author": "Stanimira Vlaeva <stanimira.vlaeva@mongodb.com>",
-  "version": "0.0.11",
-  "engines": { "vscode": "^1.50.0" },
-  "activationEvents": ["onStartupFinished"],
+  "version": "0.0.12",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./extension.js",
   "contributes": {
     "configuration": {
@@ -13,7 +17,9 @@
       "properties": {
         "openOnce.files": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "default": [],
           "description": "Files to open on startup, relative to the workspace folder or absolute."
         },
@@ -21,14 +27,20 @@
           "type": "boolean",
           "default": true,
           "description": "Hide the sidebar before opening the files."
+        },
+        "openOnce.focusFirst": {
+          "type": "boolean",
+          "default": false,
+          "description": "Focus the first file in openOnce.files after opening them all, instead of the last."
         }
       }
     }
   },
-  "categories": ["Other"],
+  "categories": [
+    "Other"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/mongodb-developer/open-once-extension.git"
   }
 }
-

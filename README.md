@@ -39,6 +39,14 @@ By default, the extension hides the sidebar before it opens the files. To keep t
 
 With `"explorer.autoReveal": true`, the explorer also expands to the opened file.
 
+Files open in the listed order, so the last one has focus. To end on the first file instead, set `openOnce.focusFirst` to `true`:
+
+```json
+{
+  "openOnce.focusFirst": true
+}
+```
+
 ## Notes
 
 * Opening Jupyter notebooks require the [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
